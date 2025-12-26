@@ -3,63 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beauty Hair & Spa | Rabat</title>
+    <title>Royal Touch | Salon & Spa Salé</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
 
     <style>
-        /* --- DESIGN SYSTEM --- */
+        /* --- ROYAL BRAND COLORS --- */
         :root {
-            --bg-primary: #F9F5F2; 
-            --bg-secondary: #EAE0D5; 
-            --text-dark: #2C2420; 
-            --text-light: #6D635F; 
-            --accent: #B78B78; 
-            --gold: #D4AF37; 
+            --primary: #2E0249; /* Deep Royal Purple */
+            --secondary: #F3F1F5; /* Soft Lavender White */
+            --gold: #D4AF37; /* Luxury Gold */
+            --text-dark: #1A1A1A;
+            --text-light: #555555;
             --white: #FFFFFF;
         }
 
+        /* --- BASIC SETUP --- */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        body { font-family: 'Lato', sans-serif; background-color: var(--bg-primary); color: var(--text-dark); line-height: 1.8; }
-        h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--text-dark); }
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: var(--secondary); 
+            color: var(--text-dark); 
+            line-height: 1.6; 
+        }
+        
+        /* Headers use the "Cinzel" font for a Royal look */
+        h1, h2, h3 { 
+            font-family: 'Cinzel', serif; 
+            color: var(--primary); 
+        }
+        
         a { text-decoration: none; color: inherit; transition: 0.3s; }
-        
-        /* --- LAYOUT UTILITIES --- */
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-        .section-padding { padding: 80px 0; }
-        .text-center { text-align: center; }
-        .flex-center { display: flex; justify-content: center; align-items: center; }
-        
+
         /* --- BUTTONS --- */
         .btn {
             display: inline-block;
             padding: 15px 35px;
-            border: 1px solid var(--text-dark);
-            background: var(--text-dark);
-            color: var(--white);
+            background-color: var(--primary);
+            color: var(--gold);
             text-transform: uppercase;
-            letter-spacing: 2px;
+            font-weight: bold;
             font-size: 0.8rem;
+            letter-spacing: 1px;
+            border: 1px solid var(--primary);
             cursor: pointer;
-            transition: all 0.4s ease;
+            margin-top: 10px;
+            border-radius: 2px;
         }
-        .btn:hover { background-color: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
-        .btn-outline { background: transparent; border-color: var(--white); color: var(--white); }
-        .btn-outline:hover { background: var(--white); color: var(--text-dark); }
+        .btn:hover { 
+            background-color: var(--gold); 
+            color: var(--primary); 
+            border-color: var(--gold); 
+        }
+        
+        .btn-outline { 
+            background: transparent; 
+            border: 2px solid var(--gold); 
+            color: var(--gold); 
+        }
+        .btn-outline:hover { 
+            background: var(--gold); 
+            color: var(--primary); 
+        }
 
         /* --- NAV --- */
-        nav { padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; position: absolute; width: 100%; top: 0; z-index: 100; }
-        .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-style: italic; color: var(--text-dark); }
-        .nav-links a { margin-left: 20px; font-size: 0.9rem; text-transform: uppercase; display: none; }
-        @media(min-width: 768px) { .nav-links a { display: inline-block; } }
+        nav { 
+            padding: 20px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .logo { 
+            font-family: 'Cinzel', serif; 
+            font-size: 1.4rem; 
+            font-weight: 600; 
+            color: var(--primary); 
+            border-bottom: 2px solid var(--gold);
+        }
 
-        /* --- HERO --- */
+        /* --- HERO SECTION --- */
         .hero {
-            height: 90vh;
-            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=2070&auto=format&fit=crop');
+            height: 80vh;
+            /* Dark overlay + Image */
+            background: linear-gradient(rgba(46, 2, 73, 0.7), rgba(46, 2, 73, 0.5)), url('https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=2069&auto=format&fit=crop');
             background-size: cover;
             background-position: center;
             display: flex;
@@ -67,147 +101,240 @@
             justify-content: center;
             text-align: center;
             color: var(--white);
+            padding: 20px;
         }
-        .hero h1 { font-size: 3rem; margin-bottom: 20px; color: var(--white); line-height: 1.2; }
-        
-        /* --- CARDS & SECTIONS --- */
-        .section-title { font-size: 2.2rem; margin-bottom: 10px; }
-        .subtitle { color: var(--accent); text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; display: block; margin-bottom: 20px; }
-        
-        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
-        .service-card { background: var(--white); padding: 40px; text-align: center; border: 1px solid transparent; transition: 0.4s; }
-        .service-card:hover { transform: translateY(-5px); border-color: var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .hero h1 { 
+            font-size: 2.8rem; 
+            margin-bottom: 15px; 
+            color: var(--white); 
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .hero p { 
+            color: var(--gold);
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            font-weight: 600;
+            margin-bottom: 30px; 
+        }
 
-        /* --- FORM --- */
-        .form-box { background: var(--white); padding: 40px; border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
-        .form-group { margin-bottom: 20px; }
-        .form-control { width: 100%; padding: 15px; border: 1px solid #ddd; background: #fafafa; font-family: inherit; }
+        /* --- SECTIONS GENERAL --- */
+        .container { max-width: 1100px; margin: 0 auto; padding: 80px 20px; }
+        .section-title { text-align: center; font-size: 2.2rem; margin-bottom: 10px; }
+        .section-subtitle { display: block; text-align: center; color: var(--gold); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 40px; font-weight: bold; }
+
+        /* --- SERVICES GRID --- */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { 
+            background: var(--white); 
+            padding: 40px; 
+            text-align: center; 
+            border: 1px solid #eee;
+            transition: 0.3s;
+        }
+        .card:hover { 
+            border-color: var(--gold); 
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .icon { font-size: 2rem; color: var(--gold); margin-bottom: 15px; display: block; }
+
+        /* --- INFO & HOURS SECTION --- */
+        .info-section { background-color: var(--white); }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; }
         
+        .hours-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .hours-table tr { border-bottom: 1px solid #eee; }
+        .hours-table td { padding: 12px 0; font-size: 0.95rem; }
+        .closed { color: #d9534f; font-weight: bold; }
+        .highlight { color: var(--primary); font-weight: bold; }
+
+        /* --- BOOKING FORM --- */
+        .booking-section { background-color: var(--primary); color: var(--white); text-align: center; }
+        .booking-section h2 { color: var(--white); }
+        .form-box { 
+            background: var(--white); 
+            padding: 40px; 
+            border-radius: 4px; 
+            max-width: 500px; 
+            margin: 0 auto; 
+            color: var(--text-dark);
+            border-top: 5px solid var(--gold);
+        }
+        
+        input, select { 
+            width: 100%; padding: 15px; margin-bottom: 20px; 
+            border: 1px solid #ddd; background: #f9f9f9; font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        label { text-align: left; display: block; font-weight: bold; margin-bottom: 8px; font-size: 0.9rem; }
+
         /* --- FOOTER --- */
-        footer { background: var(--bg-secondary); padding: 50px 0; text-align: center; font-size: 0.9rem; }
+        footer { background: #1a1a1a; color: #888; text-align: center; padding: 40px 20px; font-size: 0.9rem; }
+        footer strong { color: var(--gold); }
+
+        /* MOBILE FIXES */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+        }
+
     </style>
 </head>
 <body>
 
     <nav>
-        <div class="logo">Beauty Hair & Spa</div>
-        <div class="nav-links">
-            <a href="#services">Services</a>
-            <a href="#reviews">Reviews</a>
-            <a href="#contact">Contact</a>
-        </div>
-        <a href="tel:0537774930" class="btn" style="padding: 10px 20px;">Call Now</a>
+        <div class="logo">Royal Touch</div>
+        <a href="tel:0660292494" class="btn" style="margin: 0; padding: 10px 20px; font-size: 0.7rem;">Call 0660-292494</a>
     </nav>
 
     <header class="hero">
-        <div class="container">
-            <p style="letter-spacing: 4px; text-transform: uppercase; margin-bottom: 10px;">Rabat, Morocco</p>
-            <h1>Where Beauty Is Felt,<br>Not Rushed.</h1>
-            <br>
-            <a href="#booking" class="btn btn-outline">Book Appointment</a>
+        <div>
+            <p>Salé, Tabriquet</p>
+            <h1>Experience The<br>Royal Treatment</h1>
+            <div style="margin-top: 20px;">
+                <a href="#booking" class="btn btn-outline">Book Appointment</a>
+            </div>
         </div>
     </header>
 
-    <section id="services" class="section-padding">
-        <div class="container">
-            <div class="text-center">
-                <span class="subtitle">Our Expertise</span>
-                <h2 class="section-title">Premium Services</h2>
+    <section class="container">
+        <span class="section-subtitle">Our Menu</span>
+        <h2 class="section-title">Premium Services</h2>
+        <div class="services-grid">
+            <div class="card">
+                <span class="icon">✂️</span>
+                <h3>Hairstyling</h3>
+                <p>Expert cuts, coloring, and styling for a look that commands attention.</p>
             </div>
-            <div class="service-grid">
-                <div class="service-card">
-                    <h3>Hair Artistry</h3>
-                    <p style="margin-top: 10px; color: var(--text-light);">Cuts, Extensions, Terra Coco Lissage</p>
-                </div>
-                <div class="service-card">
-                    <h3>Aesthetics</h3>
-                    <p style="margin-top: 10px; color: var(--text-light);">Laser Removal, Microblading, Lash Lift</p>
-                </div>
-                <div class="service-card">
-                    <h3>Spa & Body</h3>
-                    <p style="margin-top: 10px; color: var(--text-light);">Massage, Waxing, Manicure</p>
-                </div>
+            <div class="card">
+                <span class="icon">✨</span>
+                <h3>Body Waxing</h3>
+                <p>Smooth, professional waxing services for total confidence.</p>
+            </div>
+            <div class="card">
+                <span class="icon">🧖‍♀️</span>
+                <h3>Spa Treatments</h3>
+                <p>Relaxing treatments designed to rejuvenate your body and mind.</p>
             </div>
         </div>
     </section>
 
-    <section id="reviews" class="section-padding" style="background: var(--text-dark); color: var(--white);">
-        <div class="container text-center">
-            <h2 style="color: var(--white); font-style: italic;">"The most relaxing experience in Rabat."</h2>
-            <p style="margin-top: 20px; opacity: 0.8;">— Trusted by 370+ Clients</p>
+    <section class="info-section">
+        <div class="container">
+            <div class="info-grid">
+                
+                <div>
+                    <h3>Opening Hours</h3>
+                    <table class="hours-table">
+                        <tr>
+                            <td>Monday</td>
+                            <td class="closed">Closed</td>
+                        </tr>
+                        <tr>
+                            <td class="highlight">Tuesday</td>
+                            <td>10:00 AM – 9:00 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Wednesday</td>
+                            <td>10:00 AM – 9:00 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Thursday</td>
+                            <td>10:00 AM – 9:00 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Friday</td>
+                            <td>10:00 AM – 9:00 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Saturday</td>
+                            <td>10:00 AM – 9:00 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Sunday</td>
+                            <td>10:00 AM – 9:00 PM</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div>
+                    <h3>Visit Us</h3>
+                    <p style="margin-top: 20px; font-size: 1.1rem; line-height: 1.8;">
+                        <strong>Royal Touch (Salon - Spa)</strong><br>
+                        Avenue Aljazira Arabia n°40<br>
+                        Salé, Tabriquet 11000<br>
+                        Morocco
+                    </p>
+                    <div style="margin-top: 20px;">
+                        <span style="color: var(--gold); font-size: 1.2rem;">★★★★★ 5.0 Rating</span>
+                    </div>
+                    
+                    <a href="https://www.google.com/maps/search/?api=1&query=Avenue+aljazira+arabia+n°40+salé+tabriquet" target="_blank" class="btn" style="background: transparent; border: 1px solid #ccc; color: var(--text-dark); width: 100%; text-align: center;">
+                        📍 Open in Google Maps
+                    </a>
+                </div>
+
+            </div>
         </div>
     </section>
 
-    <section id="booking" class="section-padding">
+    <section id="booking" class="booking-section container" style="max-width: 100%;">
         <div class="container">
-            <div class="text-center">
-                <span class="subtitle">Reservations</span>
-                <h2 class="section-title">Reserve Your Moment</h2>
-                <p>Fill this form to send your request directly to our WhatsApp.</p>
-            </div>
+            <h2 class="section-title">Book Your Visit</h2>
+            <p style="margin-bottom: 30px; opacity: 0.9;">Select your service and time. We will confirm via WhatsApp instantly.</p>
             
-            <div style="max-width: 500px; margin: 40px auto;" class="form-box">
-                <form id="bookingForm">
-                    <div class="form-group">
-                        <label style="font-size: 0.9rem; font-weight: bold;">Your Name</label>
-                        <input type="text" id="name" class="form-control" placeholder="e.g. Sarah" required>
-                    </div>
-                    <div class="form-group">
-                        <label style="font-size: 0.9rem; font-weight: bold;">Service Needed</label>
-                        <select id="service" class="form-control">
-                            <option value="General Inquiry">Select Service...</option>
-                            <option value="Hair Styling/Cut">Hair Styling / Cut</option>
-                            <option value="Terra Coco Lissage">Terra Coco Lissage</option>
-                            <option value="Laser Hair Removal">Laser Hair Removal</option>
-                            <option value="Massage/Spa">Massage / Spa</option>
-                            <option value="Manicure/Pedicure">Manicure / Pedicure</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label style="font-size: 0.9rem; font-weight: bold;">Preferred Date/Time</label>
-                        <input type="text" id="time" class="form-control" placeholder="e.g. Friday at 4pm" required>
-                    </div>
-                    <button type="submit" class="btn" style="width: 100%;">Send Request via WhatsApp</button>
+            <div class="form-box">
+                <form id="whatsappForm">
+                    <label>Your Name</label>
+                    <input type="text" id="clientName" placeholder="e.g. Amina" required>
+
+                    <label>Service Needed</label>
+                    <select id="clientService">
+                        <option value="Hairstyling">Hairstyling</option>
+                        <option value="Body Waxing">Body Waxing</option>
+                        <option value="Spa Treatment">Spa Treatment</option>
+                        <option value="Other Inquiry">Other Inquiry</option>
+                    </select>
+
+                    <label>Preferred Day & Time</label>
+                    <input type="text" id="clientTime" placeholder="e.g. Tuesday at 5 PM" required>
+
+                    <button type="submit" class="btn" style="width: 100%; background: var(--primary); color: var(--gold);">
+                        Send via WhatsApp
+                    </button>
                 </form>
             </div>
         </div>
     </section>
 
-    <footer id="contact">
-        <div class="container">
-            <h3>Beauty Hair & Spa</h3>
-            <p style="margin: 20px 0;">Appt 3, 56 Rue Oued Sebou, Rabat 10090</p>
-            <div style="margin-bottom: 20px;">
-                <a href="tel:0537774930" style="margin: 0 10px; font-weight: bold;">Call: 05377-74930</a>
-                <br><br>
-                <a href="https://instagram.com" target="_blank" style="border-bottom: 1px solid #333;">Follow on Instagram</a>
-            </div>
-            <p style="font-size: 0.8rem; opacity: 0.5;">&copy; 2025 Beauty Hair & Spa</p>
-        </div>
+    <footer>
+        <p><strong>Royal Touch (Salon - Spa)</strong></p>
+        <p>Salé, Tabriquet | 0660-292494</p>
+        <br>
+        <p style="opacity: 0.5; font-size: 0.8rem;">&copy; 2025 Royal Touch. All rights reserved.</p>
     </footer>
 
     <script>
-        document.getElementById('bookingForm').addEventListener('submit', function(e) {
-            e.preventDefault(); // Stop page refresh
+        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+            e.preventDefault();
 
-            // 1. Get values from the form
-            var name = document.getElementById('name').value;
-            var service = document.getElementById('service').value;
-            var time = document.getElementById('time').value;
+            // 1. Get User Input
+            var name = document.getElementById('clientName').value;
+            var service = document.getElementById('clientService').value;
+            var time = document.getElementById('clientTime').value;
 
-            // 2. YOUR SETTINGS (CHANGE THIS NUMBER)
-            // Use format 212... for Morocco. No plus sign.
-            var myPhoneNumber = "212600000000"; 
+            // 2. THE BUSINESS PHONE NUMBER
+            // I have pre-filled this based on your request (0660-292494 -> 212660292494)
+            var phoneNumber = "212660292494";
 
-            // 3. Create the WhatsApp Message
-            var message = "Hello, I would like to book an appointment.%0A%0A" +
-                          "Name: " + name + "%0A" +
-                          "Service: " + service + "%0A" +
+            // 3. Create Message
+            var message = "Hello Royal Touch, I would like to book an appointment.%0A%0A" + 
+                          "Name: " + name + "%0A" + 
+                          "Service: " + service + "%0A" + 
                           "Preferred Time: " + time;
 
-            // 4. Open WhatsApp
-            var whatsappURL = "https://wa.me/" + myPhoneNumber + "?text=" + message;
-            window.open(whatsappURL, '_blank');
+            // 4. Send to WhatsApp
+            var url = "https://wa.me/" + phoneNumber + "?text=" + message;
+            window.open(url, '_blank');
         });
     </script>
 
